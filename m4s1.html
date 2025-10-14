@@ -1,0 +1,35 @@
+<script>
+    
+const inventario = [
+  { nombre: "Laptop Gamer", precio: 25000, stock: 5 },
+  { nombre: "Teclado Mecánico", precio: 1800, stock: 15 },
+  { nombre: "Monitor 4K", precio: 8500, stock: 0 },
+  { nombre: "Mouse Inalámbrico", precio: 750, stock: 22 }
+];
+
+const mostrarProductos = (inventario) => {
+  inventario.forEach((producto) => {
+    console.log(`Nombre: ${producto.nombre}, Precio: $${producto.precio}, Stock: ${producto.stock} unidades`);
+
+    if (producto.stock === 0) {
+      console.warn("--> PRODUCTO AGOTADO");
+    } else if (producto.stock < 10) {
+      console.info("--> ÚLTIMAS UNIDADES DISPONIBLES");
+    }
+  });
+};
+
+mostrarProductos(inventario);
+
+const calcularValorTotal = (inventario) => {
+  let valorTotal = 0;
+  inventario.forEach((producto) => {
+    valorTotal += producto.precio * producto.stock;
+  });
+  return valorTotal;
+};
+
+const valorTotalInventario = calcularValorTotal(inventario);
+console.log(`El valor total del inventario es: $${valorTotalInventario}`);
+
+</script>
